@@ -1,0 +1,172 @@
+:root {
+    --beer-dark: #2c1810;
+    --beer-amber: #b8860b;
+    --beer-brown: #8b4513;
+    --beer-copper: #b87333;
+    --beer-light: #f5e6d3;
+    --beer-beige: #dcc8b0;
+}
+
+body {
+    background-color: var(--beer-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a {
+    color: var(--beer-brown);
+}
+
+a:hover {
+    color: var(--beer-dark);
+}
+
+.navbar {
+    background-color: var(--beer-dark) !important;
+    border-bottom: 3px solid var(--beer-amber);
+}
+
+.navbar-brand {
+    color: var(--beer-amber) !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar .nav-link {
+    color: var(--beer-light) !important;
+    transition: color 0.3s ease;
+    margin-left: 0.5rem;
+}
+
+.navbar .nav-link:hover {
+    color: var(--beer-amber) !important;
+}
+
+.btn-primary {
+    background-color: var(--beer-brown);
+    border-color: var(--beer-brown);
+}
+
+.btn-primary:hover {
+    background-color: var(--beer-dark);
+    border-color: var(--beer-dark);
+}
+
+.card {
+    border: 2px solid var(--beer-beige);
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background-color: var(--beer-beige);
+    border-bottom: 2px solid var(--beer-brown);
+}
+
+.page-header {
+    background-color: var(--beer-dark);
+    color: var(--beer-light);
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--beer-amber);
+}
+
+.page-header h1 {
+    color: var(--beer-amber);
+    font-weight: bold;
+}
+
+.badge-beer {
+    background-color: var(--beer-amber);
+    color: var(--beer-dark);
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.loading-spinner {
+    color: var(--beer-brown);
+}
+
+.beer-card {
+    cursor: pointer;
+}
+
+.beer-card img {
+    height: 200px;
+    object-fit: cover;
+    background-color: var(--beer-beige);
+}
+
+.favorite-btn {
+    background-color: var(--beer-copper);
+    border-color: var(--beer-copper);
+    color: white;
+}
+
+.favorite-btn:hover {
+    background-color: var(--beer-amber);
+    border-color: var(--beer-amber);
+}
+
+.favorite-btn.active {
+    background-color: var(--beer-dark);
+    border-color: var(--beer-dark);
+}
+
+.pagination .page-link {
+    color: var(--beer-brown);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--beer-beige);
+    color: var(--beer-dark);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--beer-brown);
+    border-color: var(--beer-brown);
+}
+
+.form-control:focus {
+    border-color: var(--beer-brown);
+    box-shadow: 0 0 0 0.2rem rgba(139, 69, 19, 0.25);
+}
+
+footer {
+    background-color: var(--beer-dark);
+    color: var(--beer-light);
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 3px solid var(--beer-amber);
+}
+
+.rating-stars {
+    color: var(--beer-amber);
+    font-size: 1.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--beer-brown);
+}
+
+.empty-state h3 {
+    color: var(--beer-dark);
+    margin-bottom: 1rem;
+}
