@@ -1,0 +1,281 @@
+@model BeerApp.Web.DTOs.BeerDto
+
+@{
+    ViewData["Title"] = Model?.Name ?? "Détails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    bool isEditMode = ViewData["IsEditMode"] as bool? ?? false;
+}
+
+<style>
+    .edit-section {
+        background-color: #f8f9fa;
+        border: 2px solid #ffc107;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .view-section {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .form-group-inline {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .form-group-full {
+        margin-bottom: 15px;
+    }
+
+    .edit-mode-badge {
+        display: inline-block;
+        background-color: #ffc107;
+        color: #000;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .delete-section {
+        background-color: #ffebee;
+        border: 2px solid #d32f2f;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+
+    .btn-group-vertical {
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #ffc107;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h1>Détails de la Bière</h1>
+            @if (isEditMode && (User?.Identity?.IsAuthenticated ?? false))
+            {
+                <span class="edit-mode-badge">🔧 MODE ÉDITION</span>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Model != null)
+{
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar - Image et Actions -->
+            <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center rounded" style="background-color: #e8dcc8; height: 400px;">
+                    <span style="font-size: 5rem;">🍺</span>
+                </div>
+
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <!-- Bouton Favoris -->
+                    <div class="mt-3">
+                        <a href="/favorites/create?beerId=@Model.Id" class="btn btn-primary w-100">
+                            ❤️ Ajouter aux Favoris
+                        </a>
+                    </div>
+
+                    <!-- Boutons d'Administration -->
+                    <hr>
+                    <div class="mt-3">
+                        <div class="section-title">Administration</div>
+                        @if (!isEditMode)
+                        {
+                            <a asp-action="DetailEdit" asp-route-id="@Model.Id" class="btn btn-warning w-100 mb-2">
+                                ✎ Éditer cette bière
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-action="Detail" asp-route-id="@Model.Id" class="btn btn-secondary w-100 mb-2">
+                                ✕ Annuler l'édition
+                            </a>
+                        }
+
+                        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display: inline-block; width: 100%;">
+                            <button type="submit" class="btn btn-danger w-100"
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette bière ? Cette action est irréversible.');">
+                                🗑️ Supprimer la bière
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+
+            <!-- Main Content - Affichage ou Édition -->
+            <div class="col-md-8">
+                @if (isEditMode)
+                {
+                    <!-- MODE ÉDITION -->
+                    <form asp-action="UpdateDetail" asp-route-id="@Model.Id" method="post" class="edit-section">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Informations de Base -->
+                        <div class="section-title">Informations Principales</div>
+
+                        <div class="form-group-inline">
+                            <div class="form-group-full">
+                                <label for="name" class="form-label"><strong>Nom de la Bière</strong></label>
+                                <input type="text" id="name" name="name" class="form-control" value="@Model.Name" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="breweryName" class="form-label"><strong>Brasserie</strong></label>
+                                <input type="text" id="breweryName" class="form-control" value="@Model.BreweryName" disabled placeholder="(Non modifiable)">
+                            </div>
+                        </div>
+
+                        <div class="form-group-inline">
+                            <div class="form-group-full">
+                                <label for="styleName" class="form-label"><strong>Style</strong></label>
+                                <input type="text" id="styleName" class="form-control" value="@Model.StyleName" disabled placeholder="(Non modifiable)">
+                            </div>
+                            <div class="form-group-full">
+                                <label for="countryName" class="form-label"><strong>Pays</strong></label>
+                                <input type="text" id="countryName" class="form-control" value="@Model.CountryName" disabled placeholder="(Non modifiable)">
+                            </div>
+                        </div>
+
+                        <!-- Caractéristiques -->
+                        <hr>
+                        <div class="section-title">Caractéristiques Techniques</div>
+
+                        <div class="form-group-inline">
+                            <div class="form-group-full">
+                                <label for="abv" class="form-label"><strong>Alcool (ABV %)</strong></label>
+                                <input type="number" id="abv" name="abv" class="form-control" value="@Model.ABV" step="0.1" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="ibu" class="form-label"><strong>Amertume (IBU)</strong></label>
+                                <input type="number" id="ibu" name="ibu" class="form-control" value="@(Model.IBU ?? 0)" step="1">
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group-full">
+                            <label for="description" class="form-label"><strong>Description</strong></label>
+                            <textarea id="description" name="description" class="form-control" rows="4">@Model.Description</textarea>
+                        </div>
+
+                        <!-- Food Pairing -->
+                        <div class="form-group-full">
+                            <label for="foodPairing" class="form-label"><strong>Accords Mets-Bière</strong></label>
+                            <textarea id="foodPairing" name="foodPairing" class="form-control" rows="3">@Model.FoodPairing</textarea>
+                        </div>
+
+                        <!-- Boutons d'Actions -->
+                        <hr>
+                        <div class="action-buttons mt-3">
+                            <button type="submit" class="btn btn-success">
+                                ✓ Enregistrer les Modifications
+                            </button>
+                            <a asp-action="Detail" asp-route-id="@Model.Id" class="btn btn-secondary">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <!-- MODE AFFICHAGE (LECTURE SEULE) -->
+                    <div class="view-section">
+                        <h2 style="margin-bottom: 20px;">@Model.Name</h2>
+
+                        <!-- Informations de Base -->
+                        <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                            <div class="row mb-2">
+                                <div class="col-sm-4"><strong>Brasserie:</strong></div>
+                                <div class="col-sm-8">@Model.BreweryName</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-sm-4"><strong>Pays:</strong></div>
+                                <div class="col-sm-8">@Model.CountryName</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4"><strong>Style:</strong></div>
+                                <div class="col-sm-8">@Model.StyleName</div>
+                            </div>
+                        </div>
+
+                        <!-- Caractéristiques Techniques -->
+                        <h4 style="margin-top: 25px; margin-bottom: 15px;">🔬 Caractéristiques Techniques</h4>
+                        <div style="background-color: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                            <div class="row mb-2">
+                                <div class="col-sm-4"><strong>Alcool (ABV):</strong></div>
+                                <div class="col-sm-8">@Model.ABV%</div>
+                            </div>
+                            @if (Model.IBU.HasValue)
+                            {
+                                <div class="row">
+                                    <div class="col-sm-4"><strong>Amertume (IBU):</strong></div>
+                                    <div class="col-sm-8">@Model.IBU</div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Description -->
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            <hr>
+                            <h4>📝 Description</h4>
+                            <p style="line-height: 1.6;">@Model.Description</p>
+                        }
+
+                        <!-- Food Pairing -->
+                        @if (!string.IsNullOrEmpty(Model.FoodPairing))
+                        {
+                            <hr>
+                            <h4>🍽️ Accords Mets-Bière</h4>
+                            <p style="line-height: 1.6;">@Model.FoodPairing</p>
+                        }
+                    </div>
+
+                    <!-- Bouton Retour -->
+                    <hr>
+                    <a href="/beers" class="btn btn-secondary mt-3">
+                        ← Retour aux Bières
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="alert alert-warning">
+            <strong>⚠️ Bière non trouvée</strong><br>
+            La bière que vous cherchez n'existe pas ou a été supprimée.
+        </div>
+        <a href="/beers" class="btn btn-primary">← Retour aux Bières</a>
+    </div>
+}

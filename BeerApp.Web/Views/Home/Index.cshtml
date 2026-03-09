@@ -1,0 +1,63 @@
+@*
+    Home/Index.cshtml - Page d'accueil
+    Affiche une introduction et des liens vers les sections principales
+*@
+
+@{
+    ViewData["Title"] = "Accueil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Bienvenue sur BeerApp 🍺</h1>
+        <p class="lead">Découvrez, explorez et gérez vos bieres préférées</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Découvrir les Bières</h5>
+                    <p class="card-text">Parcourez notre collection de bières artisanales du monde entier. Explorez différents styles et origines.</p>
+                    <a href="/beers" class="btn btn-primary">Parcourir les Bières</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Gérer vos Favoris</h5>
+                    <p class="card-text">Créez votre collection personnelle de bières préférées. Ajoutez vos notes et commentaires.</p>
+                    @if (User?.Identity?.IsAuthenticated ?? false)
+                    {
+                        <a href="/favorites" class="btn btn-primary">Mes Favoris</a>
+                    }
+                    else
+                    {
+                        <a href="/account/login" class="btn btn-primary">Se connecter pour les Favoris</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row">
+        <div class="col-md-4 mb-4 text-center">
+            <h3 class="badge-beer p-2">🌍 Bières Mondiales</h3>
+            <p class="mt-3">Explorez les bières des brasseries du monde entier</p>
+        </div>
+        <div class="col-md-4 mb-4 text-center">
+            <h3 class="badge-beer p-2">⭐ Vos Évaluations</h3>
+            <p class="mt-3">Notez et commentez vos découvertes</p>
+        </div>
+        <div class="col-md-4 mb-4 text-center">
+            <h3 class="badge-beer p-2">🔒 Sécurisé</h3>
+            <p class="mt-3">Vos données sont en sécurité</p>
+        </div>
+    </div>
+</div>

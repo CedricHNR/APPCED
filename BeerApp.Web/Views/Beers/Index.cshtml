@@ -1,0 +1,145 @@
+@model List<BeerApp.Web.DTOs.BeerDto>
+
+@{
+    ViewData["Title"] = "Bières";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var selectedStyle = ViewData["SelectedStyle"]?.ToString() ?? "";
+    var selectedCountry = ViewData["SelectedCountry"]?.ToString() ?? "";
+    var searchTerm = ViewData["SearchTerm"]?.ToString() ?? "";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Bières</h1>
+        <p class="lead">Explorez notre collection de bières artisanales</p>
+    </div>
+</div>
+
+<div class="container">
+    <form method="get" class="mb-4">
+        <div class="row">
+            <div class="col-md-3">
+                <input type="text" name="searchTerm" class="form-control" placeholder="Rechercher..." value="@searchTerm">
+            </div>
+            <div class="col-md-3">
+                <select name="styleId" class="form-control">
+                    <option value="">Tous les styles</option>
+                    @if (selectedStyle == "1")
+                    {
+                        <option value="1" selected>IPA</option>
+                    }
+                    else
+                    {
+                        <option value="1">IPA</option>
+                    }
+                    @if (selectedStyle == "2")
+                    {
+                        <option value="2" selected>Stout</option>
+                    }
+                    else
+                    {
+                        <option value="2">Stout</option>
+                    }
+                    @if (selectedStyle == "3")
+                    {
+                        <option value="3" selected>Lager</option>
+                    }
+                    else
+                    {
+                        <option value="3">Lager</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="countryId" class="form-control">
+                    <option value="">Tous les pays</option>
+                    @if (selectedCountry == "1")
+                    {
+                        <option value="1" selected>Belgique</option>
+                    }
+                    else
+                    {
+                        <option value="1">Belgique</option>
+                    }
+                    @if (selectedCountry == "2")
+                    {
+                        <option value="2" selected>Allemagne</option>
+                    }
+                    else
+                    {
+                        <option value="2">Allemagne</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+            </div>
+        </div>
+    </form>
+
+    @if (Model?.Count > 0)
+    {
+        <div class="row">
+            @foreach (var beer in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card beer-card h-100">
+                        <div class="card-img-top d-flex align-items-center justify-content-center" style="background-color: #e8dcc8; height: 200px;">
+                            <span style="font-size: 3rem;">🍺</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">@beer.Name</h5>
+                            <p class="card-text small">
+                                <strong>@beer.BreweryName</strong><br>
+                                <span class="badge bg-light text-dark">@beer.StyleName</span>
+                                <span class="badge badge-beer">@beer.CountryName</span>
+                            </p>
+                            <p class="card-text small"><strong>ABV:</strong> @beer.ABV%</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <div class="d-grid gap-2">
+                                <a href="/beers/detail/@beer.Id" class="btn btn-sm btn-primary">Détails</a>
+                                @if (User?.Identity?.IsAuthenticated ?? false)
+                                {
+                                    @if (beer.IsFavorite)
+                                    {
+                                        <a href="/favorites" class="btn btn-sm btn-success" disabled style="opacity: 0.7;">✓ En favoris</a>
+                                    }
+                                    else
+                                    {
+                                        <a href="/favorites/create?beerId=@beer.Id" class="btn btn-sm btn-outline-warning">★ Ajouter aux favoris</a>
+                                    }
+                                }
+                                else
+                                {
+                                    <a href="/account/login" class="btn btn-sm btn-outline-secondary">Connexion requise</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @((int)ViewData["PageNumber"] == 1 ? "disabled" : "")">
+                    <a class="page-link" href="?pageNumber=@((int)ViewData["PageNumber"] - 1)">Précédent</a>
+                </li>
+                <li class="page-item active">
+                    <span class="page-link">Page @ViewData["PageNumber"]</span>
+                </li>
+                <li class="page-item @((int)ViewData["PageNumber"] >= (int)ViewData["TotalPages"] ? "disabled" : "")">
+                    <a class="page-link" href="?pageNumber=@((int)ViewData["PageNumber"] + 1)">Suivant</a>
+                </li>
+            </ul>
+        </nav>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>Aucune bière trouvée</h3>
+            <p>Essayez d'autres critères de recherche</p>
+        </div>
+    }
+</div>

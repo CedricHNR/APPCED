@@ -1,0 +1,96 @@
+@model BeerApp.Web.Models.Beer
+
+@{
+    ViewData["Title"] = "Ajouter une bière";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">Ajouter une nouvelle bière</h2>
+
+            <form asp-action="Create" method="post" class="needs-validation">
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="form-label">Nom de la bière *</label>
+                    <input asp-for="Name" class="form-control" placeholder="Ex: Rochefort 10" required />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="BreweryId" class="form-label">Brasserie *</label>
+                    <select asp-for="BreweryId" class="form-select" required>
+                        <option value="">-- Sélectionner une brasserie --</option>
+                        @if (ViewData["Breweries"] is List<BeerApp.Web.Services.BreweryDto> breweries)
+                        {
+                            @foreach (var brewery in breweries)
+                            {
+                                <option value="@brewery.Id">@brewery.Name</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="BreweryId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="StyleId" class="form-label">Style *</label>
+                    <select asp-for="StyleId" class="form-select" required>
+                        <option value="">-- Sélectionner un style --</option>
+                        @if (ViewData["Styles"] is List<BeerApp.Web.Services.StyleDto> styles)
+                        {
+                            @foreach (var style in styles)
+                            {
+                                <option value="@style.Id">@style.Name</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="StyleId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ABV" class="form-label">ABV (%) *</label>
+                    <input asp-for="ABV" type="number" step="0.1" class="form-control" placeholder="Ex: 9.0" required />
+                    <span asp-validation-for="ABV" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="IBU" class="form-label">IBU (Amertume) *</label>
+                    <input asp-for="IBU" type="number" class="form-control" placeholder="Ex: 45" required />
+                    <span asp-validation-for="IBU" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" rows="4" class="form-control"
+                              placeholder="Description de la bière..."></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="FoodPairing" class="form-label">Accords mets-bière</label>
+                    <input asp-for="FoodPairing" class="form-control" placeholder="Ex: Fromage, Chocolat" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ServingTemperatureCelsius" class="form-label">Température de service (°C)</label>
+                    <input asp-for="ServingTemperatureCelsius" type="number" step="0.5" class="form-control"
+                           placeholder="Ex: 12" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ImageUrl" class="form-label">URL de l'image</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                    <button type="submit" class="btn btn-primary">Ajouter la bière</button>
+                    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
