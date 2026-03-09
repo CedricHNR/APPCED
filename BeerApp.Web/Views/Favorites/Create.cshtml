@@ -1,0 +1,55 @@
+@model BeerApp.Web.DTOs.CreateFavoriteBeerDto
+
+@{
+    ViewData["Title"] = "Ajouter en Favori";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var beer = ViewData["Beer"] as BeerApp.Web.DTOs.BeerDto;
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Ajouter @beer?.Name aux Favoris</h1>
+    </div>
+</div>
+
+@if (beer != null)
+{
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>@beer.Name</h5>
+                        <p><strong>@beer.BreweryName</strong> - @beer.StyleName (@beer.CountryName)</p>
+                        <p><strong>ABV:</strong> @beer.ABV%</p>
+                    </div>
+                </div>
+
+                <form method="post" class="card p-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="BeerId" value="@Model.BeerId">
+
+                    <div class="mb-3">
+                        <label class="form-label">Note Personnelle (0-5):</label>
+                        <select name="PersonalRating" class="form-control">
+                            <option value="0">Pas de note</option>
+                            <option value="1">1 - Mauvaise</option>
+                            <option value="2">2 - Correcte</option>
+                            <option value="3">3 - Bonne</option>
+                            <option value="4">4 - Très bonne</option>
+                            <option value="5">5 - Excellente</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Commentaire Personnelle:</label>
+                        <textarea name="PersonalComment" class="form-control" rows="3" placeholder="Vos impressions..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Ajouter aux Favoris</button>
+                    <a href="/beers" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+}

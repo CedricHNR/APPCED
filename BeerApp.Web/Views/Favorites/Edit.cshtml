@@ -1,0 +1,86 @@
+@model BeerApp.Web.DTOs.UpdateFavoriteBeerDto
+
+@{
+    ViewData["Title"] = "Modifier Favori";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var beerName = ViewData["BeerName"]?.ToString() ?? "";
+    var favoriteId = ViewData["FavoriteId"]?.ToString() ?? "";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Modifier @beerName</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form method="post" class="card p-4">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Note Personnelle (0-5):</label>
+                    <select name="PersonalRating" class="form-control">
+                        @if (Model?.PersonalRating == 0)
+                        {
+                            <option value="0" selected>Pas de note</option>
+                        }
+                        else
+                        {
+                            <option value="0">Pas de note</option>
+                        }
+                        @if (Model?.PersonalRating == 1)
+                        {
+                            <option value="1" selected>1 - Mauvaise</option>
+                        }
+                        else
+                        {
+                            <option value="1">1 - Mauvaise</option>
+                        }
+                        @if (Model?.PersonalRating == 2)
+                        {
+                            <option value="2" selected>2 - Correcte</option>
+                        }
+                        else
+                        {
+                            <option value="2">2 - Correcte</option>
+                        }
+                        @if (Model?.PersonalRating == 3)
+                        {
+                            <option value="3" selected>3 - Bonne</option>
+                        }
+                        else
+                        {
+                            <option value="3">3 - Bonne</option>
+                        }
+                        @if (Model?.PersonalRating == 4)
+                        {
+                            <option value="4" selected>4 - Très bonne</option>
+                        }
+                        else
+                        {
+                            <option value="4">4 - Très bonne</option>
+                        }
+                        @if (Model?.PersonalRating == 5)
+                        {
+                            <option value="5" selected>5 - Excellente</option>
+                        }
+                        else
+                        {
+                            <option value="5">5 - Excellente</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Commentaire Personnelle:</label>
+                    <textarea name="PersonalComment" class="form-control" rows="3" placeholder="Vos impressions...">@Model?.PersonalComment</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                <a href="/favorites" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>

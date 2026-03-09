@@ -1,0 +1,43 @@
+@model BeerApp.Web.DTOs.FavoriteBeerDto
+
+@{
+    ViewData["Title"] = Model?.BeerName ?? "Détails Favori";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>@Model?.BeerName</h1>
+    </div>
+</div>
+
+@if (Model != null)
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <p><strong>Brasserie:</strong> @Model.BreweryName</p>
+                <p><strong>Style:</strong> @Model.StyleName (@Model.CountryName)</p>
+                <p><strong>ABV:</strong> @Model.ABV%@(Model.IBU.HasValue ? $", IBU: {Model.IBU}" : "")</p>
+                @if(!string.IsNullOrEmpty(Model.Description))
+                {
+                    <hr>
+                    <p>@Model.Description</p>
+                }
+                <hr>
+                <h4>Votre Évaluation</h4>
+                @if (Model.PersonalRating > 0)
+                {
+                    <p><strong>Note:</strong> ★ @Model.PersonalRating/5</p>
+                }
+                @if (!string.IsNullOrEmpty(Model.PersonalComment))
+                {
+                    <p><strong>Commentaire:</strong> @Model.PersonalComment</p>
+                }
+                <hr>
+                <a href="/favorites/edit/@Model.Id" class="btn btn-primary">Modifier</a>
+                <a href="/favorites" class="btn btn-secondary">Retour</a>
+            </div>
+        </div>
+    </div>
+}
