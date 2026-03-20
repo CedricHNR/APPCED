@@ -1,6 +1,6 @@
 # 🍺 BeerApp - Craft Beer Favorite Manager
 
-> 🍺 **Développé pour le pote de Cédric Heinrich** - Un projet complet de gestion de bières préférées
+> 🍺 **Développé par Cédric Heinrich** - Un projet complet de gestion de bières préférées
 
 Une application web **ASP.NET Core MVC** permettant aux utilisateurs de découvrir, explorer et gérer leurs bières préférées.
 
